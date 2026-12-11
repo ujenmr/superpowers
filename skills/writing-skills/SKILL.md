@@ -15,7 +15,7 @@ You write test cases (pressure scenarios with subagents), watch them fail (basel
 
 **Core principle:** If you didn't watch an agent fail without the skill, you don't know if the skill teaches the right thing.
 
-**REQUIRED BACKGROUND:** You MUST understand superpowers:test-driven-development before using this skill. That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill adapts TDD to documentation.
+**REQUIRED BACKGROUND:** Understand superpowers:test-driven-development before using this skill. That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill adapts TDD to documentation.
 
 **Official guidance:** For Anthropic's official skill authoring best practices, see references/anthropic-best-practices.md. This document provides additional patterns and guidelines that complement the TDD-focused approach in this skill.
 
@@ -259,6 +259,7 @@ Before writing guidance, classify the baseline failure. The form that bulletproo
 **Why prohibitions backfire on shaping problems:** under a competing incentive ("make the prompt self-contained"), agents negotiate with "don't X". In head-to-head wording tests on dispatch-prompt guidance, the prohibition arm produced clearly more of the unwanted content than the recipe arm (fully separated distributions), and trended worse than even the no-guidance control — micro-test your own case rather than assuming, but never reach for the prohibition by default. A recipe leaves nothing to negotiate: the output matches the stated shape or it doesn't.
 
 **Rules for whichever form you pick:**
+- **Start from rule + reason + scope.** State the rule, why it exists, and when it applies, and run that as an arm of the micro-test. Add prohibitions, tables, and emphasis (capitals, MUST, IMPORTANT) only when that arm loses to them on the models the skill runs on. Emphasis is an uncalibrated signal: a model that already follows instructions over-applies the rule and pays for it in turns.
 - **No nuance clauses.** "Don't X unless it matters" reopens the negotiation — appending a single nuance clause to a winning recipe degraded it from consistent to noisy in the same wording tests. Express a real exception as its own conditional on an observable predicate.
 - **Exemption clauses don't scope.** "This limit doesn't apply to code blocks" still suppresses code blocks. If part of the output must be exempt, restructure so the rule can't reach it.
 
@@ -301,8 +302,18 @@ Full pressure-scenario runs are the final gate, but they are slow and expensive 
 3. **5+ reps per variant.** Single samples lie.
 4. **Manually read every flagged match.** Score programmatically if you like, but template echoes and quoted counter-examples masquerade as hits; automated counts alone overstate both failure and success.
 5. **Variance is a metric.** When guidance lands, reps converge on the same shape. Five different interpretations across five reps means the wording isn't binding — tighten the form before adding words.
+6. **Cost is a metric.** Record tokens and turns per rep next to the outcome. Guidance that buys the same compliance for more turns is a regression.
 
 Micro-tests verify wording; they do not replace pressure scenarios for discipline skills.
+
+### Retire Rules That No Longer Earn Their Place
+
+A rule exists because a control once failed without it. Models change, and
+a gap a rule patched can close. When you edit a skill, or when the models
+it runs on change, re-run the no-guidance control for the rules you touch,
+on every model tier the skill runs on. A rule whose control no longer fails
+anywhere is cost without benefit: delete it. One that still fails on a
+cheaper tier stays, with a line saying which tier needs it and why.
 
 **Testing methodology:** See [references/testing-skills-with-subagents.md](references/testing-skills-with-subagents.md) for the complete testing methodology:
 - How to write pressure scenarios
@@ -333,20 +344,20 @@ helper1, helper2, step3, pattern4
 
 ## STOP: Before Moving to Next Skill
 
-**After writing ANY skill, you MUST STOP and complete the deployment process.**
+**After writing a skill, complete the deployment process before starting the next one.**
 
 **Do NOT:**
 - Create multiple skills in batch without testing each
 - Move to next skill before current one is verified
 - Skip testing because "batching is more efficient"
 
-**The deployment checklist below is MANDATORY for EACH skill.**
+**The deployment checklist below applies to each skill.**
 
 Deploying untested skills = deploying untested code. It's a violation of quality standards.
 
 ## Skill Creation Checklist (TDD Adapted)
 
-**IMPORTANT: Create a todo for EACH checklist item below.**
+**Create a todo for each checklist item below.**
 
 **RED Phase - Write Failing Test:**
 - [ ] Create pressure scenarios (3+ combined pressures for discipline skills)
@@ -373,6 +384,7 @@ Deploying untested skills = deploying untested code. It's a violation of quality
 - [ ] Build rationalization table from all test iterations
 - [ ] Create red flags list
 - [ ] Re-test until bulletproof
+- [ ] Re-run the no-guidance control for each rule you touched; delete rules whose control no longer fails
 
 **Quality Checks:**
 - [ ] Small flowchart only if decision non-obvious

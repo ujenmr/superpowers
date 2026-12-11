@@ -17,7 +17,7 @@ description: Use when about to claim work is complete, fixed, or passing, before
 NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
 ```
 
-If you haven't run the verification command in this message, you cannot claim it passes.
+If you haven't run the verification command since the last change to what it covers, you cannot claim it passes. A full run newer than that change is fresh evidence; repeating it proves nothing more.
 
 ## The Gate Function
 
@@ -110,8 +110,6 @@ Skip any step = lying, not verifying
 - ANY expression of satisfaction
 - ANY positive statement about work state
 - Committing, PR creation, task completion
-- Moving to next task
-- Delegating to agents
 
 **Rule applies to:**
 - Exact phrases

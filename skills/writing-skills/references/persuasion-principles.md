@@ -6,6 +6,8 @@ LLMs respond to the same persuasion principles as humans. Understanding this psy
 
 **Research foundation:** Meincke et al. (2025) tested 7 persuasion principles with N=28,000 AI conversations. Persuasion techniques more than doubled compliance rates (33% → 72%, p < .001).
 
+**Calibrate to the model.** That result describes the models it was measured on. How much authority language a model needs changes from one model to the next, and on a model that already follows plain instructions, "YOU MUST" and capitals make it over-apply the rule at a cost in turns. Treat every technique here as an arm to test against a plain rule + reason + scope arm (see Match the Form to the Failure in SKILL.md), on the models the skill runs on, and keep it only where it wins.
+
 ## The Seven Principles
 
 ### 1. Authority

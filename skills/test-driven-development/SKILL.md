@@ -112,7 +112,7 @@ Vague name, tests mock not code
 
 ### Verify RED - Watch It Fail
 
-**MANDATORY. Never skip.**
+Never skip this step: a test you haven't seen fail hasn't shown it can catch anything.
 
 ```bash
 npm test path/to/test.test.ts
@@ -167,7 +167,7 @@ Don't add features, refactor other code, or "improve" beyond the test.
 
 ### Verify GREEN - Watch It Pass
 
-**MANDATORY.**
+Run it every time: code that looks right is not a test that passes.
 
 ```bash
 npm test path/to/test.test.ts
@@ -290,20 +290,12 @@ PASS
 **REFACTOR**
 Extract validation for multiple fields if needed.
 
-## Verification Checklist
+## What Done Looks Like
 
-Before marking work complete:
-
-- [ ] Every new function/method has a test
-- [ ] Watched each test fail before implementing
-- [ ] Each test failed for expected reason (feature missing, not typo)
-- [ ] Wrote minimal code to pass each test
-- [ ] All tests pass
-- [ ] Output pristine (no errors, warnings)
-- [ ] Tests use real code (mocks only if unavoidable)
-- [ ] Edge cases and errors covered
-
-Can't check all boxes? You skipped TDD. Start over.
+Every new function or method has a test you watched fail, for the expected
+reason, before you wrote the code. Edge cases and errors are covered. The
+tests run real code, with mocks only where unavoidable. The project's suite
+passes with pristine output.
 
 ## When Stuck
 

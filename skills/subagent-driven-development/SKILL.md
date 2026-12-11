@@ -30,6 +30,11 @@ that norms say you ask about first (a merge, a push to a shared branch, a
 publish); and a plan so broken that every path forward is a guess. For those,
 stop and ask.
 
+**Problems.** When the environment fails (missing file, dead credential,
+silent tool failure) and work goes on around it, ledger
+`Problem: <what failed> — <what was done instead>`. An unledgered
+workaround hides the defect from your human partner.
+
 ## When to Use
 
 ```dot

@@ -41,6 +41,10 @@ took on your human partner's behalf reach them — they read it and rework
 whatever you got wrong. A ruling that dies with the workspace was a decision
 made in secret.
 
+Collect every `Problem:` line the same way, under "Problems I hit", also
+exhaustive: it is how your human partner learns what to fix in the
+environment before the next run.
+
 When the final whole-branch review is clean and its fixes are merged,
 delete this plan's workspace (`rm -rf <workspace>`) — the git history is
 the record now. Sibling directories belong to other plans; leave them

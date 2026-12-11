@@ -60,7 +60,9 @@ Each domain is independent - fixing tool approval doesn't affect abort tests.
 Each agent gets:
 - **Specific scope:** One test file or subsystem
 - **Clear goal:** Make these tests pass
-- **Constraints:** Don't change other code
+- **Constraints, with the reason:** Don't change other code, because other agents are working in it
+- **Done when:** The check that tells the agent it is finished
+- **Pace:** Whether to finish quickly or dig as deep as the problem goes
 - **Expected output:** Summary of what you found and fixed
 
 ### 3. Dispatch in Parallel
@@ -89,7 +91,8 @@ When agents return:
 Good agent prompts are:
 1. **Focused** - One clear problem domain
 2. **Self-contained** - All context needed to understand the problem
-3. **Specific about output** - What should the agent return?
+3. **About the outcome** - The goal, why it matters, and what done looks like; the agent works out the steps
+4. **Specific about output** - What should the agent return?
 
 ```markdown
 Fix the 3 failing tests in src/agents/agent-tool-abort.test.ts:
@@ -98,18 +101,18 @@ Fix the 3 failing tests in src/agents/agent-tool-abort.test.ts:
 2. "should handle mixed completed and aborted tools" - fast tool aborted instead of completed
 3. "should properly track pendingToolCount" - expects 3 results but gets 0
 
-These are timing/race condition issues. Your task:
+These look like timing/race condition issues. They may be flaky tests or real
+bugs in the abort implementation; fix whichever it is at the cause. A longer
+timeout only hides a race, so it doesn't count as a fix.
 
-1. Read the test file and understand what each test verifies
-2. Identify root cause - timing issues or actual bugs?
-3. Fix by:
-   - Replacing arbitrary timeouts with event-based waiting
-   - Fixing bugs in abort implementation if found
-   - Adjusting test expectations if testing changed behavior
+Stay inside the abort code and this test file: two other agents are working
+in the batch-completion and tool-approval tests right now.
 
-Do NOT just increase timeouts - find the real issue.
+Done when: all 3 pass, and so does the rest of the file.
+This is a contained fix. Finish it quickly rather than surveying the whole
+agent subsystem.
 
-Return: Summary of what you found and what you fixed.
+Return: the root cause of each failure, what you changed, and the test output.
 ```
 
 ## Common Mistakes
@@ -122,6 +125,9 @@ Return: Summary of what you found and what you fixed.
 
 **❌ No constraints:** Agent might refactor everything
 **✅ Constraints:** "Do NOT change production code" or "Fix tests only"
+
+**❌ Scripted steps:** "1. Read the file 2. Find the cause 3. Replace timeouts" - the agent follows your guess instead of the evidence
+**✅ Outcome:** The goal, the reason behind each constraint, and what done looks like
 
 **❌ Vague output:** "Fix it" - you don't know what changed
 **✅ Specific:** "Return summary of root cause and changes"

@@ -42,6 +42,13 @@ that norms say you ask about first (a merge, a push to a shared branch, a
 publish); and a plan so broken that every path forward is a guess. For
 those, stop and ask.
 
+**Problems, on the record.** When the environment fails you — a file the
+plan names is missing, a credential doesn't work, a command or tool fails
+without an error — and you work around it, ledger it as
+`Problem: <what failed> — <what you did instead>`. Nobody is watching a
+running plan, so a workaround that leaves no line hides a defect your human
+partner would have fixed before the next run.
+
 ## When to Use
 
 - You have a plan from superpowers:writing-plans and your human partner
@@ -294,8 +301,9 @@ in the rulings list. There is no second fix pass.
 
 Before you delete anything, collect every ledger line containing
 `Ruling:` into your final message under "Rulings I made", in the order you
-made them, each with what it costs if wrong, and every `minor (deferred)`
-line under "Deferred minors". Both lists are exhaustive. Your final
+made them, each with what it costs if wrong, every `minor (deferred)`
+line under "Deferred minors", and every `Problem:` line under "Problems I
+hit". All three lists are exhaustive. Your final
 message is the only place the decisions you took on your human partner's
 behalf — and the findings you chose not to act on — reach them.
 

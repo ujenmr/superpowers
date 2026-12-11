@@ -5,27 +5,31 @@ description: Use when completing tasks, implementing major features, or before m
 
 # Requesting Code Review
 
-Dispatch a code reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history.
+Dispatch a code reviewer subagent to catch issues before they reach your human partner. The reviewer gets precisely crafted context for evaluation — never your session's history.
 
-**Core principle:** Review early, review often.
+**Core principle:** Review finished work against its requirements, with fresh eyes.
 
 ## When to Request Review
 
-**Mandatory:**
-- After each task in subagent-driven development
-- After completing major feature
-- Before merge to main
+**On finished work, before merge.** This is the review that counts: it sees
+the whole change against what was asked for.
 
-**Optional but valuable:**
-- When stuck (fresh perspective)
-- Before refactoring (baseline check)
-- After fixing complex bug
+**Mid-work, when later work builds on this piece** and a mistake here would
+be expensive to unwind: an interface other tasks consume, a migration, a
+security boundary. superpowers:subagent-driven-development's task review is
+this case, and that skill says when it runs.
+
+**When you want a fresh reader:** stuck, about to refactor, or just fixed a
+complex bug.
+
+A review after every small step re-reads code the final review reads again,
+and pays for a fresh context each time.
 
 ## How to Request
 
 **1. Get git SHAs:**
 ```bash
-BASE_SHA=$(git rev-parse HEAD~1)  # or: git merge-base origin/main HEAD
+BASE_SHA=$(git merge-base origin/main HEAD)  # the commit the work started from
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
@@ -48,16 +52,16 @@ Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md
 ## Example
 
 ```
-[Just completed Task 2: Add verification function]
+[Just completed the last task: verification and repair for the index]
 
-You: Let me request code review before proceeding.
+You: The work is finished. Let me request code review before merge.
 
-BASE_SHA=$(git log --oneline | grep "Task 1" | head -1 | cut -d' ' -f1)
+BASE_SHA=$(git merge-base origin/main HEAD)
 HEAD_SHA=$(git rev-parse HEAD)
 
 [Dispatch code reviewer subagent]
   DESCRIPTION: Added verifyIndex() and repairIndex() with 4 issue types
-  PLAN_OR_REQUIREMENTS: Task 2 from docs/superpowers/plans/deployment-plan.md
+  PLAN_OR_REQUIREMENTS: docs/superpowers/plans/deployment-plan.md
   BASE_SHA: a7981ec
   HEAD_SHA: 3df7661
 
@@ -66,23 +70,27 @@ HEAD_SHA=$(git rev-parse HEAD)
   Issues:
     Important: Missing progress indicators
     Minor: Magic number (100) for reporting interval
-  Assessment: Ready to proceed
+  Assessment: Ready to merge once Important is fixed
 
 You: [Fix progress indicators]
-[Continue to Task 3]
+[Continue to finishing the branch]
 ```
 
-## Common Rationalizations
+## Who Reviews
 
-| Excuse | Reality |
-|--------|---------|
-| "I'll just review the diff myself instead of dispatching a reviewer" | You're the coordinator — reviewing the diff inline burns the context window you need to keep driving the work. Dispatch a reviewer subagent: the diff and the evaluation live in its context, and only the findings come back to you. |
-| "The reviewer needs my whole session history to understand the change" | Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process. |
+Dispatch a reviewer subagent when you wrote the code under review, or when
+the diff is large enough to crowd the context you need to keep driving the
+work. The author has the author's blind spots, and a dispatched review keeps
+the diff and the evaluation in the reviewer's context: only the findings
+come back to you.
+
+Hand the reviewer precisely crafted context, never your session's history.
+That keeps it on the work product, not your thought process.
 
 ## Red Flags
 
 **Never:**
-- Skip review because "it's simple"
+- Merge without a review of the finished work because "it's simple"
 - Ignore Critical issues
 - Proceed with unfixed Important issues
 - Argue with valid technical feedback
